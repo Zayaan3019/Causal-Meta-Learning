@@ -1,0 +1,22 @@
+# Intervention study experiment
+
+defaults:
+  - override /model: csml
+  - override /environment: causal_world
+
+experiment_name: "intervention_study"
+
+# Focus on intervention tasks
+data:
+  params:
+    task_types: ["intervention"]
+
+# Model optimized for intervention prediction
+model:
+  params:
+    causal_lambda: 0.02  # Higher sparsity
+    hidden_dim: 512      # Larger reasoning capacity
+
+training:
+  params:
+    max_epochs: 80

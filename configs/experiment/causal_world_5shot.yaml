@@ -1,0 +1,36 @@
+# 5-shot learning experiment on CausalWorld
+
+# Override defaults
+defaults:
+  - override /model: csml
+  - override /environment: causal_world
+
+# Experiment specific settings
+experiment_name: "causal_world_5shot"
+
+# Meta-learning parameters
+data:
+  batch_size: 8
+  meta_learning:
+    n_way: 3
+    k_shot: 5
+    q_query: 10
+    num_episodes: 1000
+
+# Model parameters optimized for few-shot learning
+model:
+  params:
+    num_inner_steps: 5
+    meta_learning_rate: 0.0001
+    learning_rate: 0.01
+
+# Training parameters
+training:
+  params:
+    max_epochs: 50
+    patience: 10
+    
+# Logging
+logging:
+  use_wandb: true
+  wandb_project: "csml_5shot"

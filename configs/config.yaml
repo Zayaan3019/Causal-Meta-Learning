@@ -1,0 +1,48 @@
+# Main configuration file for CSML training
+
+defaults:
+  - model: csml
+  - environment: causal_world
+  - experiment: causal_world_5shot
+  - hydra: default
+
+# Random seed for reproducibility
+seed: 42
+
+# Paths
+paths:
+  data_dir: "data"
+  output_dir: "experiments/outputs/${now:%Y-%m-%d_%H-%M-%S}"
+  checkpoints_dir: "experiments/checkpoints"
+
+# Data configuration
+data:
+  batch_size: 16
+  num_workers: 4
+  image_size: [224, 224]
+  normalize: true
+  augment: true
+  params:
+    task_types: ["prediction", "intervention", "counterfactual"]
+
+# Training configuration
+training:
+  meta_learning: true
+  params:
+    max_epochs: 100
+    patience: 15
+    gradient_clip_val: 1.0
+    precision: 16
+
+# Logging configuration
+logging:
+  use_wandb: false
+  wandb_project: "csml"
+  log_every_n_steps: 50
+  save_top_k: 3
+
+# Hardware configuration
+hardware:
+  accelerator: "auto"
+  devices: "auto"
+  num_nodes: 1

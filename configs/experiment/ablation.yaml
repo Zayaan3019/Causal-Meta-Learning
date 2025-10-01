@@ -1,0 +1,36 @@
+# Ablation study configuration
+
+defaults:
+  - override /model: csml
+
+experiment_name: "ablation_study"
+
+# Different model variants to test
+ablations:
+  full_model:
+    model:
+      name: "csml"
+      params:
+        perception_dim: 512
+        num_symbols: 8
+        causal_lambda: 0.01
+        
+  no_causal_induction:
+    model:
+      name: "csml"
+      params:
+        causal_lambda: 0.0  # Disable causal regularization
+        
+  simple_perception:
+    model:
+      name: "csml"
+      params:
+        perception_dim: 256  # Smaller perception
+        
+  baseline:
+    model:
+      name: "baseline"
+
+training:
+  params:
+    max_epochs: 30  # Shorter training for ablation

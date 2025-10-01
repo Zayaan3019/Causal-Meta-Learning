@@ -1,0 +1,27 @@
+# Evaluation configuration
+
+# Model to evaluate
+model:
+  checkpoint_path: "experiments/checkpoints/best.ckpt"
+  config_path: null
+
+# Paths
+paths:
+  data_dir: "data"
+  output_dir: "experiments/evaluation/${now:%Y-%m-%d_%H-%M-%S}"
+
+# Evaluation settings
+evaluation:
+  split: "test"
+  evaluate_dataset: true
+  analyze_causal_graph: true
+  test_interventions: true
+  create_report: true
+  
+# Metrics to compute
+metrics:
+  - "mse"
+  - "mae"
+  - "correlation"
+  - "r_squared"
+  - "shd"  # Structural Hamming Distance

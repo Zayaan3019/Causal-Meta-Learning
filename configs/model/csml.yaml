@@ -1,0 +1,37 @@
+# CSML model configuration
+
+name: "csml"
+
+params:
+  perception_dim: 512
+  num_symbols: 8
+  symbol_dim: 64
+  hidden_dim: 256
+  num_reasoning_layers: 3
+  learning_rate: 0.001
+  causal_lambda: 0.01
+  meta_learning_rate: 0.0001
+  num_inner_steps: 5
+
+csml_params:
+  task_types: ["prediction", "intervention", "counterfactual"]
+  
+# Perception module specific params
+perception:
+  patch_size: 16
+  num_attention_heads: 8
+  num_layers: 6
+  dropout: 0.1
+
+# Causal induction specific params  
+causal_induction:
+  regularization_lambda: 0.01
+  dag_constraint_weight: 1.0
+  max_iter: 100
+  tolerance: 0.000001
+
+# Reasoning module specific params
+reasoning:
+  use_attention: false
+  pooling: "mean"
+  activation: "relu"
